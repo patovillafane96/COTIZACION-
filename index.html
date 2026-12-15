@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="rv. arq">
+<meta name="theme-color" content="#1F1F1F">
+<title>rv. arq · Cotizador</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%231F1F1F'/%3E%3Ctext x='90' y='96' fill='%23F2F1EE' font-family='Helvetica,Arial,sans-serif' font-size='54' font-weight='700' text-anchor='middle' letter-spacing='-2'%3Erv.%3C/text%3E%3Ctext x='90' y='128' fill='%23D6CEC5' font-family='Helvetica,Arial,sans-serif' font-size='14' font-weight='400' text-anchor='middle' letter-spacing='5'%3EARQ%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%231F1F1F'/%3E%3Ctext x='90' y='96' fill='%23F2F1EE' font-family='Helvetica,Arial,sans-serif' font-size='54' font-weight='700' text-anchor='middle' letter-spacing='-2'%3Erv.%3C/text%3E%3Ctext x='90' y='128' fill='%23D6CEC5' font-family='Helvetica,Arial,sans-serif' font-size='14' font-weight='400' text-anchor='middle' letter-spacing='5'%3EARQ%3C/text%3E%3C/svg%3E">
+<style>@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+:root{--ink:#1F1F1F;--muted:#6E6A63;--paper:#F2F1EE;--line:#D6CEC5;--accent:#B9ADA1;--stone:#6E6A63;--sand:#D6CEC5;--white:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 'Montserrat',Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:#1F1F1F;color:#F2F1EE;padding:calc(25px + env(safe-area-inset-top)) max(5vw,22px) 25px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:34px;letter-spacing:-.055em;font-weight:300;line-height:1}.brand strong{font-weight:700}.brand small{display:block;font-size:9px;letter-spacing:.34em;color:#D6CEC5;margin:10px 0 0 4px;font-weight:400}
+header span{font-size:10px;letter-spacing:.15em;color:#c9c1b3;text-align:right;text-transform:uppercase}
+main{max-width:1120px;margin:34px auto;padding:0 22px 60px}.eyebrow{color:var(--muted);font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:bold}
+h1{font-size:clamp(30px,4vw,44px);font-weight:400;line-height:1.08;letter-spacing:-.04em;margin:8px 0}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px;gap:20px}.intro p,.muted{color:var(--muted)}.intro p{max-width:650px;margin:10px 0 0}.tag{border:1px solid var(--line);padding:8px 12px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0}.step{border-top:2px solid var(--line);padding:10px;color:#999;font-size:12px}.step b{display:block;font-size:10px;letter-spacing:.12em}.step.active{border-color:var(--ink);color:var(--ink)}.step.done{border-color:var(--stone);color:var(--stone)}
+.panel{background:#fff;border:1px solid var(--line);padding:clamp(20px,3vw,32px);margin-bottom:16px}.panel h2{font-weight:400;font-size:21px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+label.field{display:block}.field>span{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#696a62;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font:inherit;min-width:0;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--stone)}textarea{min-height:75px}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.choice{display:flex;gap:10px;border:1px solid var(--line);padding:13px;cursor:pointer}.choice:has(input:checked){border-color:var(--stone);background:#F7F5F2}.choice input{width:auto;accent-color:var(--ink)}.choice strong{font-size:14px;font-weight:500;display:block}.choice small{display:block;color:var(--muted);font-size:11px}
+.notice{background:#EAE6E1;border-left:3px solid var(--stone);padding:12px 15px;font-size:12px;color:#66665e;margin:16px 0}
+.rowservice{display:grid;grid-template-columns:1.3fr .8fr .8fr .8fr .7fr auto;gap:10px;align-items:end;border:1px solid var(--line);padding:13px;margin:9px 0}.rowservice .field>span{font-size:9px}.remove{border:0;background:none;color:var(--muted);cursor:pointer;padding:10px 0}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}.btn{background:var(--ink);color:#F2F1EE;border:1px solid var(--ink);padding:12px 18px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border-bottom:1px solid var(--line);padding:11px 7px;text-align:left;font-size:12px}th{font-size:9px;letter-spacing:.12em;color:var(--muted);font-weight:500;text-transform:uppercase}td:last-child,th:last-child{text-align:right}
+.totalbox{margin-top:18px;background:#1F1F1F;color:#F2F1EE;padding:23px;display:flex;justify-content:space-between;align-items:end}.totalbox small{display:block;color:#D6CEC5;font-size:10px;letter-spacing:.15em;text-transform:uppercase}.total{font-size:38px}.footer{border-top:1px solid var(--line);padding-top:14px;margin-top:25px;color:#999;font-size:10px;display:flex;justify-content:space-between}
+.tariffgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tariff{border:1px solid var(--line);padding:12px}.tariff strong{font-size:13px;font-weight:500;display:block}.tariff small{color:var(--muted);font-size:10px}
+@media(max-width:760px){header span{display:none}.intro{display:block}.tag{display:inline-block;margin-top:14px}.grid,.grid.three,.choices,.tariffgrid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.rowservice{grid-template-columns:1fr 1fr}.rowservice .field:first-child{grid-column:1/-1}.totalbox{display:block}.total{font-size:30px}}
+@media print{body{background:#fff;padding-bottom:0}.no-print,header span,.steps{display:none!important}main{padding:0;margin:0;max-width:none}.panel{border:0;padding:8px 0}.totalbox{print-color-adjust:exact;background:#eee;color:#111}.totalbox small{color:#555}}
+</style></head>
+<body>
+<header><div class="brand"><strong>rv.</strong> arq<small>ARQUITECTURA E<br>INTERIORISMO</small></div><span>Cotizador profesional<br>Tarifario de referencia · 2026</span></header>
+<main>
+<div class="intro"><div><div class="eyebrow">Herramienta de honorarios</div><h1>Cotizá con criterio.<br>Presupuestá con claridad.</h1><p>Tarifas de referencia precargadas para que solo tengas que indicar superficies, unidades o costo de obra. Los valores son orientativos y editables.</p></div><div class="tag">rv. arq · estudio</div></div>
+<div class="steps no-print"><div class="step active" id="st1"><b>01 / PROYECTO</b>Datos generales</div><div class="step" id="st2"><b>02 / SERVICIOS</b>Alcance</div><div class="step" id="st3"><b>03 / CÁLCULO</b>Bases y cantidades</div><div class="step" id="st4"><b>04 / RESUMEN</b>Presupuesto</div></div>
+<section class="panel" id="page1"><h2>01. Datos del proyecto</h2><p class="sub">Identificación general de la cotización.</p><div class="grid">
+<label class="field"><span>Nombre del proyecto</span><input id="project" placeholder="Ej. Vivienda unifamiliar"></label>
+<label class="field"><span>Cliente</span><input id="client" placeholder="Nombre del comitente"></label>
+<label class="field"><span>Localidad</span><input id="location" value="San Miguel de Tucumán"></label>
+<label class="field"><span>Tipo de proyecto</span><select id="ptype"><option>Vivienda unifamiliar</option><option>Vivienda multifamiliar</option><option>Comercial / gastronómico</option><option>Oficinas / institucional</option><option>Remodelación / refacción</option><option>Interiorismo</option><option>Otro</option></select></label>
+<label class="field"><span>Superficie (m²)</span><input id="area" type="number" min="0" step=".01" placeholder="0"></label>
+<label class="field"><span>Moneda de cotización</span><select id="currency" onchange="refreshCurrency()"><option value="USD">USD · Dólares</option><option value="ARS">ARS · Pesos argentinos</option></select></label>
+<label class="field"><span>Tipo de cambio ARS por USD</span><input id="fx" type="number" min="0" step=".01" placeholder="Ingresar cotización para convertir"></label>
+</div><div class="field" style="margin-top:15px"><span>Observaciones</span><textarea id="notes" placeholder="Alcance, necesidades y particularidades del proyecto..."></textarea></div>
+<div class="actions no-print"><span></span><button class="btn" onclick="go(2)">Continuar →</button></div></section>
+
+<section class="panel hidden" id="page2"><h2>02. Selección de servicios</h2><p class="sub">Elegí los servicios que querés incluir. Podés combinar diseño, documentación, visualización y dirección técnica.</p>
+<div class="choices" id="choices">
+<label class="choice"><input type="checkbox" value="Anteproyecto de arquitectura"><span><strong>Anteproyecto de arquitectura</strong><small>Idea, partido, organización espacial y propuesta preliminar.</small></span></label>
+<label class="choice"><input type="checkbox" value="Proyecto de arquitectura"><span><strong>Proyecto de arquitectura</strong><small>Desarrollo arquitectónico y documentación de proyecto.</small></span></label>
+<label class="choice"><input type="checkbox" value="Proyecto ejecutivo"><span><strong>Proyecto ejecutivo</strong><small>Planos, detalles y documentación técnica para obra.</small></span></label>
+<label class="choice"><input type="checkbox" value="Remodelación parcial"><span><strong>Remodelación parcial</strong><small>Redistribución, actualización y diseño de sectores.</small></span></label>
+<label class="choice"><input type="checkbox" value="Remodelación integral"><span><strong>Remodelación integral</strong><small>Intervención completa, diseño y documentación.</small></span></label>
+<label class="choice"><input type="checkbox" value="Interiorismo"><span><strong>Interiorismo</strong><small>Diseño interior, materiales, equipamiento e iluminación.</small></span></label>
+<label class="choice"><input type="checkbox" value="Render interior"><span><strong>Render interior</strong><small>Visualización fotorrealista por imagen.</small></span></label>
+<label class="choice"><input type="checkbox" value="Render exterior"><span><strong>Render exterior</strong><small>Visualización fotorrealista por imagen.</small></span></label>
+<label class="choice"><input type="checkbox" value="Cómputo y presupuesto"><span><strong>Cómputo y presupuesto</strong><small>Medición de rubros y estimación económica.</small></span></label>
+<label class="choice"><input type="checkbox" value="Dirección técnica"><span><strong>Dirección técnica</strong><small>Servicio independiente de proyecto y diseño.</small></span></label>
+<label class="choice"><input type="checkbox" value="Asesoramiento / visita"><span><strong>Asesoramiento / visita</strong><small>Consulta profesional o visita técnica.</small></span></label>
+<label class="choice"><input type="checkbox" value="Modelado 3D"><span><strong>Modelado 3D</strong><small>Modelo tridimensional sin imágenes finales.</small></span></label>
+</div>
+<div class="actions no-print"><button class="btn secondary" onclick="go(1)">← Volver</button><button class="btn" onclick="buildRows();go(3)">Configurar cantidades →</button></div></section>
+
+<section class="panel hidden" id="page3"><h2>03. Bases de cálculo</h2><p class="sub">Las tarifas de referencia ya están cargadas. Solo completá cantidades, superficie o costo de obra según corresponda.</p>
+<div class="notice"><b>Importante:</b> el porcentaje de proyecto y dirección se calcula sobre el costo estimado de obra. Proyecto y dirección técnica aparecen como conceptos separados, tomando como referencia una distribución 60% / 40% del honorario completo.</div>
+<div id="rows"></div>
+<div class="actions no-print"><button class="btn secondary" onclick="go(2)">← Volver</button><button class="btn" onclick="calculate();go(4)">Ver presupuesto →</button></div></section>
+
+<section class="panel hidden" id="page4"><div class="eyebrow">rv. arq · Cotización</div><h2>04. Resumen de honorarios</h2><p class="sub">Estimación según los servicios y cantidades indicadas.</p>
+<div class="grid three" id="meta"></div><table><thead><tr><th>Servicio</th><th>Cantidad / base</th><th>Tarifa</th><th>Subtotal</th></tr></thead><tbody id="tbody"></tbody></table>
+<div class="grid three no-print" style="margin-top:18px"><label class="field"><span>Descuento (%)</span><input id="discount" type="number" min="0" max="100" value="0" oninput="calculate()"></label><label class="field"><span>Adicional (%)</span><input id="extra" type="number" min="0" value="0" oninput="calculate()"></label><label class="field"><span>Vigencia de la oferta (días)</span><input id="validity" type="number" min="1" value="15"></label></div>
+<div class="totalbox"><div><small>Total estimado de honorarios</small><div class="total" id="total"></div></div><div><small>Equivalencia referencial</small><div id="equiv">—</div></div></div>
+<div class="notice">El historial se guarda en este navegador y dispositivo. Para consultar una cotización desde otro equipo, exportá o guardá su PDF. Los valores constituyen una base orientativa de cotización privada, no reemplazan la liquidación oficial de honorarios del Colegio ni el cálculo requerido para visado. No incluyen tasas, derechos, impuestos ni gastos de terceros salvo indicación expresa. El alcance, entregables, plazos y forma de pago deben acordarse por escrito.</div>
+<div class="actions no-print"><button class="btn secondary" onclick="go(3)">← Modificar</button><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" onclick="saveQuote()">Guardar cotización</button><button class="btn" onclick="window.print()">Imprimir / Guardar PDF</button></div></div></section>
+
+<section class="panel no-print" id="tariffs"><h2>Tarifario de referencia</h2><p class="sub">Valores precargados en USD. Podés ajustarlos desde acá y guardar tus cambios en este navegador.</p><div class="tariffgrid" id="tariffGrid"></div><div class="actions"><button class="btn secondary" onclick="resetRates()">Restablecer referencias</button><button class="btn" onclick="saveRates()">Guardar tarifas editadas</button></div><p class="muted" id="saveMsg" style="font-size:11px"></p></section>
+<div class="footer"><span>RV. ARQ · Arquitectura e interiorismo</span><span>Tarifario orientativo · revisión de referencia: diciembre 2026</span></div>
+</main>
+<script>
+const defaults={
+"Anteproyecto de arquitectura":{method:"sqm",rate:45,unit:"m²",desc:"Promedio orientativo entre referencias propias de USD 35–50/m² y oferta publicada cercana a USD 50/m²."},
+"Proyecto de arquitectura":{method:"sqm",rate:70,unit:"m²",desc:"Valor central de la referencia propia USD 60–80/m² para proyecto desarrollado."},
+"Proyecto ejecutivo":{method:"sqm",rate:70,unit:"m²",desc:"Base de proyecto desarrollado; ajustar si incluye detalles especiales o instalaciones."},
+"Remodelación parcial":{method:"sqm",rate:60,unit:"m²",desc:"Punto medio de referencias publicadas USD 50–70/m²."},
+"Remodelación integral":{method:"sqm",rate:95,unit:"m²",desc:"Referencia publicada de intervención integral, con alcance amplio."},
+"Interiorismo":{method:"sqm",rate:19,unit:"m²",desc:"Promedio de referencias propias USD 12–25/m² y presupuesto previo equivalente cercano a USD 18–20/m²."},
+"Render interior":{method:"unit",rate:90,unit:"imagen",desc:"Tarifa publicada por estudios argentinos: desde USD 90 por imagen interior."},
+"Render exterior":{method:"unit",rate:100,unit:"imagen",desc:"Tarifa publicada por estudios argentinos: desde USD 100 por imagen exterior."},
+"Cómputo y presupuesto":{method:"sqm",rate:0,unit:"m²",desc:"Sin referencia pública comparable verificada; requiere definir alcance y tarifa."},
+"Dirección técnica":{method:"percent",rate:3.4,unit:"% obra",desc:"40% de un honorario completo de referencia del 8,5%; concepto independiente."},
+"Asesoramiento / visita":{method:"unit",rate:0,unit:"visita",desc:"Sin referencia pública comparable verificada; requiere definir duración y alcance."},
+"Modelado 3D":{method:"unit",rate:160,unit:"proyecto",desc:"Referencia publicada de mercado desde USD 160 por modelado 3D."}
+};
+let rates=JSON.parse(JSON.stringify(defaults)),items=[];
+const $=id=>document.getElementById(id);
+function fmt(n){let c=$('currency').value;return new Intl.NumberFormat('es-AR',{style:'currency',currency:c,maximumFractionDigits:0}).format(n||0)}
+function displayRate(r,method){let c=$('currency').value,fx=Number($('fx').value)||0;return c==='USD'||method==='percent'?r:(fx?r*fx:r)}
+function storeRate(v,method){let c=$('currency').value,fx=Number($('fx').value)||0;return c==='ARS'&&method!=='percent'&&fx?v/fx:v}
+function go(n){[1,2,3,4].forEach(i=>$('page'+i).classList.toggle('hidden',i!==n));[1,2,3,4].forEach(i=>{$('st'+i).classList.toggle('active',i===n);$('st'+i).classList.toggle('done',i<n)});window.scrollTo({top:0,behavior:'smooth'});if(n===4)calculate()}
+function buildRows(){let selected=[...document.querySelectorAll('#choices input:checked')].map(x=>x.value);items=selected.map(name=>{let d=rates[name];let old=items.find(x=>x.name===name);return old||{name,method:d.method,qty:d.method==='sqm'?(Number($('area').value)||0):d.method==='percent'?0:1,rate:d.rate,factor:1}});renderRows()}
+function renderRows(){$('rows').innerHTML='';items.forEach((it,i)=>{let d=document.createElement('div');d.className='rowservice';let methods=[['sqm','Por m²'],['unit','Por unidad'],['percent','% del costo de obra'],['fixed','Importe fijo']];d.innerHTML=`<label class="field"><span>Servicio</span><input value="${it.name}" readonly></label><label class="field"><span>Modalidad</span><select data-k="method" data-i="${i}">${methods.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('')}</select></label><label class="field"><span>${it.method==='percent'?'Costo de obra':it.method==='sqm'?'Superficie m²':it.method==='unit'?'Cantidad':'—'}</span><input type="number" min="0" step=".01" value="${it.qty}" data-k="qty" data-i="${i}"></label><label class="field"><span>Tarifa (${ $('currency').value})</span><input type="number" min="0" step=".01" value="${displayRate(it.rate,it.method)}" data-k="rate" data-i="${i}"></label><label class="field"><span>Complejidad</span><select data-k="factor" data-i="${i}"><option value=".85">Simple ×0,85</option><option value="1">Normal ×1,00</option><option value="1.2">Compleja ×1,20</option><option value="1.4">Muy compleja ×1,40</option></select></label><button class="remove" onclick="removeItem(${i})">Quitar</button>`;$('rows').appendChild(d);d.querySelector('[data-k=method]').value=it.method;d.querySelector('[data-k=factor]').value=it.factor;d.querySelectorAll('input,select').forEach(el=>el.addEventListener('change',()=>{let k=el.dataset.k;items[i][k]=k==='method'?el.value:(k==='rate'?storeRate(Number(el.value),items[i].method):Number(el.value));if(k==='method')renderRows()}))})}
+function removeItem(i){items.splice(i,1);renderRows()}
+function line(it){let q=Number(it.qty)||0,r=Number(it.rate)||0,f=Number(it.factor)||1;let fx=Number($('fx').value)||0;if(it.method==='percent')return q*r/100*f;let shownRate=$('currency').value==='ARS'&&fx?r*fx:r;if(it.method==='fixed')return shownRate*f;return q*shownRate*f}
+function calculate(){let total=0;$('tbody').innerHTML='';items.forEach(it=>{let v=line(it);total+=v;let qty=it.method==='sqm'?`${it.qty} m²`:it.method==='percent'?`${fmt(it.qty)} de obra`:it.method==='unit'?`${it.qty} ${rates[it.name]?.unit||'unidades'}`:'Importe fijo';let tr=document.createElement('tr');tr.innerHTML=`<td>${it.name}<div class="muted">Complejidad ×${Number(it.factor).toFixed(2)}</div></td><td>${qty}</td><td>${fmt(displayRate(it.rate,it.method))}${it.method==='percent'?' %':''}</td><td>${fmt(v)}</td>`;$('tbody').appendChild(tr)});let disc=Number($('discount')?.value)||0,extra=Number($('extra')?.value)||0;total=total*(1-disc/100)*(1+extra/100);$('total').textContent=fmt(total);let fx=Number($('fx').value)||0;$('equiv').textContent=$('currency').value==='USD'?(fx?new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(total*fx):'Ingresá tipo de cambio para ver ARS'): (fx?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(total/fx):'Ingresá tipo de cambio para ver USD');$('meta').innerHTML=`<div><div class="eyebrow">Proyecto</div>${$('project').value||'Sin especificar'}</div><div><div class="eyebrow">Cliente</div>${$('client').value||'No informado'}</div><div><div class="eyebrow">Ubicación / superficie</div>${$('location').value||'—'} · ${$('area').value||'—'} m²</div>`}
+function renderTariffs(){$('tariffGrid').innerHTML='';Object.entries(rates).forEach(([name,d])=>{let div=document.createElement('div');div.className='tariff';div.innerHTML=`<strong>${name}</strong><small>${d.desc}</small><label class="field" style="margin-top:8px"><span>Tarifa base USD ${d.method==='percent'?'(%)':d.unit==='m²'?'/ m²':`/ ${d.unit}`}</span><input type="number" min="0" step=".01" value="${d.rate}" data-rate="${name}"></label>`;$('tariffGrid').appendChild(div);div.querySelector('input').addEventListener('change',e=>{rates[name].rate=Number(e.target.value);let item=items.find(x=>x.name===name);if(item)item.rate=rates[name].rate})})}
+function saveRates(){document.querySelectorAll('[data-rate]').forEach(el=>rates[el.dataset.rate].rate=Number(el.value)||0);localStorage.setItem('rvarq_rates_v3',JSON.stringify(rates));$('saveMsg').textContent='Tarifario guardado en este navegador.';renderTariffs()}
+function resetRates(){rates=JSON.parse(JSON.stringify(defaults));localStorage.removeItem('rvarq_rates_v3');renderTariffs();$('saveMsg').textContent='Se restablecieron las referencias iniciales.'}
+function refreshCurrency(){renderRows();if(!$('page4').classList.contains('hidden'))calculate()}
+function saveQuote(){calculate();let q={date:new Date().toISOString(),project:$('project').value,client:$('client').value,total:$('total').textContent,items};let h=JSON.parse(localStorage.getItem('rvarq_quotes_v3')||'[]');h.unshift(q);localStorage.setItem('rvarq_quotes_v3',JSON.stringify(h.slice(0,50)));$('saveMsg').textContent='Cotización guardada en el historial local de este navegador.';alert('Cotización guardada en este navegador.')}
+let stored=localStorage.getItem('rvarq_rates_v3');if(stored){try{let saved=JSON.parse(stored);Object.keys(saved).forEach(k=>{if(rates[k])rates[k].rate=saved[k].rate})}catch(e){}}
+renderTariffs();
+</script></body></html>
