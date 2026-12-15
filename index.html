@@ -32,7 +32,7 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--stone)}textarea{
 table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border-bottom:1px solid var(--line);padding:11px 7px;text-align:left;font-size:12px}th{font-size:9px;letter-spacing:.12em;color:var(--muted);font-weight:500;text-transform:uppercase}td:last-child,th:last-child{text-align:right}
 .totalbox{margin-top:18px;background:#1F1F1F;color:#F2F1EE;padding:23px;display:flex;justify-content:space-between;align-items:end}.totalbox small{display:block;color:#D6CEC5;font-size:10px;letter-spacing:.15em;text-transform:uppercase}.total{font-size:38px}.footer{border-top:1px solid var(--line);padding-top:14px;margin-top:25px;color:#999;font-size:10px;display:flex;justify-content:space-between}
 .tariffgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tariff{border:1px solid var(--line);padding:12px}.tariff strong{font-size:13px;font-weight:500;display:block}.tariff small{color:var(--muted);font-size:10px}
-@media(max-width:760px){header span{display:none}.intro{display:block}.tag{display:inline-block;margin-top:14px}.grid,.grid.three,.choices,.tariffgrid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.rowservice{grid-template-columns:1fr 1fr}.rowservice .field:first-child{grid-column:1/-1}.totalbox{display:block}.total{font-size:30px}}
+@media(max-width:760px){#milestones>div{grid-template-columns:1fr 1fr!important}#milestones>div .field:first-child,#milestones>div .field:last-child{grid-column:1/-1!important}header span{display:none}.intro{display:block}.tag{display:inline-block;margin-top:14px}.grid,.grid.three,.choices,.tariffgrid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.rowservice{grid-template-columns:1fr 1fr}.rowservice .field:first-child{grid-column:1/-1}.totalbox{display:block}.total{font-size:30px}}
 @media print{body{background:#fff;padding-bottom:0}.no-print,header span,.steps{display:none!important}main{padding:0;margin:0;max-width:none}.panel{border:0;padding:8px 0}.totalbox{print-color-adjust:exact;background:#eee;color:#111}.totalbox small{color:#555}}
 </style></head>
 <body>
@@ -49,6 +49,26 @@ table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border-bottom:1px 
 <label class="field"><span>Moneda de cotización</span><select id="currency" onchange="refreshCurrency()"><option value="USD">USD · Dólares</option><option value="ARS">ARS · Pesos argentinos</option></select></label>
 <label class="field"><span>Tipo de cambio ARS por USD</span><input id="fx" type="number" min="0" step=".01" placeholder="Ingresar cotización para convertir"></label>
 </div><div class="field" style="margin-top:15px"><span>Observaciones</span><textarea id="notes" placeholder="Alcance, necesidades y particularidades del proyecto..."></textarea></div>
+<div class="panel" style="padding:18px;margin-top:20px;background:#F7F5F2">
+  <h2 style="font-size:18px">Planificación y plazos</h2>
+  <p class="sub">Definí las fechas generales del encargo y organizá sus etapas. Después podés exportarlas para tu planilla o calendario.</p>
+  <div class="grid three">
+    <label class="field"><span>Fecha del proyecto</span><input id="projectDate" type="date"></label>
+    <label class="field"><span>Inicio previsto</span><input id="startDate" type="date" oninput="updateDuration()"></label>
+    <label class="field"><span>Entrega prevista</span><input id="endDate" type="date" oninput="updateDuration()"></label>
+  </div>
+  <p class="muted" id="durationText" style="font-size:12px;margin:10px 0 18px">Duración estimada: completá inicio y entrega.</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><b style="font-size:13px;font-weight:500">Etapas y tareas</b><div class="muted" style="font-size:11px">Agregá hitos con fechas para organizar el trabajo.</div></div>
+    <button class="btn secondary no-print" type="button" onclick="addMilestone()">+ Agregar etapa</button>
+  </div>
+  <div id="milestones" style="margin-top:10px"></div>
+  <div class="actions no-print" style="justify-content:flex-start">
+    <button class="btn secondary" type="button" onclick="exportScheduleCSV()">Exportar planilla CSV</button>
+    <button class="btn secondary" type="button" onclick="exportScheduleICS()">Exportar calendario .ics</button>
+  </div>
+  <p class="muted" style="font-size:10px;margin-bottom:0">El CSV se puede abrir con Excel o Numbers. El archivo .ics permite importar las etapas en Calendario de Apple, Google Calendar y Outlook.</p>
+</div>
 <div class="actions no-print"><span></span><button class="btn" onclick="go(2)">Continuar →</button></div></section>
 
 <section class="panel hidden" id="page2"><h2>02. Selección de servicios</h2><p class="sub">Elegí los servicios que querés incluir. Podés combinar diseño, documentación, visualización y dirección técnica.</p>
@@ -74,7 +94,9 @@ table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border-bottom:1px 
 <div class="actions no-print"><button class="btn secondary" onclick="go(2)">← Volver</button><button class="btn" onclick="calculate();go(4)">Ver presupuesto →</button></div></section>
 
 <section class="panel hidden" id="page4"><div class="eyebrow">rv. arq · Cotización</div><h2>04. Resumen de honorarios</h2><p class="sub">Estimación según los servicios y cantidades indicadas.</p>
-<div class="grid three" id="meta"></div><table><thead><tr><th>Servicio</th><th>Cantidad / base</th><th>Tarifa</th><th>Subtotal</th></tr></thead><tbody id="tbody"></tbody></table>
+<div class="grid three" id="meta"></div>
+<div id="scheduleSummary" style="margin:18px 0;padding:14px;border:1px solid var(--line)"></div>
+<table><thead><tr><th>Servicio</th><th>Cantidad / base</th><th>Tarifa</th><th>Subtotal</th></tr></thead><tbody id="tbody"></tbody></table>
 <div class="grid three no-print" style="margin-top:18px"><label class="field"><span>Descuento (%)</span><input id="discount" type="number" min="0" max="100" value="0" oninput="calculate()"></label><label class="field"><span>Adicional (%)</span><input id="extra" type="number" min="0" value="0" oninput="calculate()"></label><label class="field"><span>Vigencia de la oferta (días)</span><input id="validity" type="number" min="1" value="15"></label></div>
 <div class="totalbox"><div><small>Total estimado de honorarios</small><div class="total" id="total"></div></div><div><small>Equivalencia referencial</small><div id="equiv">—</div></div></div>
 <div class="notice">El historial se guarda en este navegador y dispositivo. Para consultar una cotización desde otro equipo, exportá o guardá su PDF. Los valores constituyen una base orientativa de cotización privada, no reemplazan la liquidación oficial de honorarios del Colegio ni el cálculo requerido para visado. No incluyen tasas, derechos, impuestos ni gastos de terceros salvo indicación expresa. El alcance, entregables, plazos y forma de pago deben acordarse por escrito.</div>
@@ -98,8 +120,50 @@ const defaults={
 "Asesoramiento / visita":{method:"unit",rate:0,unit:"visita",desc:"Sin referencia pública comparable verificada; requiere definir duración y alcance."},
 "Modelado 3D":{method:"unit",rate:160,unit:"proyecto",desc:"Referencia publicada de mercado desde USD 160 por modelado 3D."}
 };
-let rates=JSON.parse(JSON.stringify(defaults)),items=[];
+let rates=JSON.parse(JSON.stringify(defaults)),items=[],milestones=[];
 const $=id=>document.getElementById(id);
+function safeText(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addMilestone(data={}){milestones.push({title:data.title||'',start:data.start||'',end:data.end||'',owner:data.owner||'',notes:data.notes||''});renderMilestones()}
+function renderMilestones(){
+  const box=$('milestones'); if(!box)return; box.innerHTML='';
+  if(!milestones.length){box.innerHTML='<p class="muted" style="font-size:12px;padding:10px 0">Todavía no agregaste etapas. Por ejemplo: Anteproyecto, Proyecto, Documentación ejecutiva y Entrega.</p>';return}
+  milestones.forEach((m,i)=>{
+    const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr auto;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)';
+    row.innerHTML=`<label class="field"><span>Etapa / tarea</span><input data-m="title" data-i="${i}" placeholder="Ej. Anteproyecto" value="${safeText(m.title)}"></label>
+      <label class="field"><span>Desde</span><input type="date" data-m="start" data-i="${i}" value="${safeText(m.start)}"></label>
+      <label class="field"><span>Hasta</span><input type="date" data-m="end" data-i="${i}" value="${safeText(m.end)}"></label>
+      <label class="field"><span>Responsable</span><input data-m="owner" data-i="${i}" placeholder="Opcional" value="${safeText(m.owner)}"></label>
+      <button class="remove no-print" type="button" onclick="removeMilestone(${i})">Quitar</button>
+      <label class="field" style="grid-column:1/-1"><span>Notas</span><input data-m="notes" data-i="${i}" placeholder="Entregables, reuniones o recordatorios" value="${safeText(m.notes)}"></label>`;
+    box.appendChild(row);
+    row.querySelectorAll('[data-m]').forEach(el=>el.addEventListener('input',()=>{milestones[Number(el.dataset.i)][el.dataset.m]=el.value}));
+  });
+}
+function removeMilestone(i){milestones.splice(i,1);renderMilestones()}
+function updateDuration(){
+ const a=$('startDate').value,b=$('endDate').value;
+ if(a&&b){const days=Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000)+1;$('durationText').textContent=days>0?`Duración estimada: ${days} días corridos.`:'Revisá las fechas: la entrega no puede ser anterior al inicio.'}
+ else $('durationText').textContent='Duración estimada: completá inicio y entrega.';
+}
+function scheduleData(){return {projectDate:$('projectDate').value,startDate:$('startDate').value,endDate:$('endDate').value,milestones:milestones.map(m=>({...m}))}}
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function downloadBlob(content,type,name){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function exportScheduleCSV(){
+ const rows=[['Proyecto',$('project').value],['Cliente',$('client').value],['Fecha del proyecto',$('projectDate').value],['Inicio previsto',$('startDate').value],['Entrega prevista',$('endDate').value],[],['Etapa / tarea','Desde','Hasta','Responsable','Notas'],...milestones.map(m=>[m.title,m.start,m.end,m.owner,m.notes])];
+ downloadBlob('﻿'+rows.map(r=>r.map(csvCell).join(';')).join('
+'),'text/csv;charset=utf-8','RV-ARQ-planificacion-'+(($('project').value||'proyecto').replace(/[^a-z0-9-_]/gi,'-'))+'.csv');
+}
+function icsDate(d){return d?d.replace(/-/g,''):''}
+function icsEscape(s){return String(s||'').replace(/\/g,'\\').replace(/,/g,'\,').replace(/;/g,'\;').replace(/
+/g,'\n')}
+function exportScheduleICS(){
+ const events=milestones.filter(m=>m.title&&m.start).map((m,i)=>{const start=icsDate(m.start),end=icsDate(m.end||m.start);const next=new Date((m.end||m.start)+'T12:00:00');next.setDate(next.getDate()+1);const until=next.toISOString().slice(0,10).replace(/-/g,'');return ['BEGIN:VEVENT','UID:rvarq-'+Date.now()+'-'+i+'@rv.arq','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'') ,'DTSTART;VALUE=DATE:'+start,'DTEND;VALUE=DATE:'+until,'SUMMARY:'+icsEscape(m.title),'DESCRIPTION:'+icsEscape([m.notes,m.owner?'Responsable: '+m.owner:''].filter(Boolean).join(' | ')),'END:VEVENT'].join('
+')});
+ const cal=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RV ARQ//Planificacion//ES','CALSCALE:GREGORIAN',...events,'END:VCALENDAR'].join('
+');
+ downloadBlob(cal,'text/calendar;charset=utf-8','RV-ARQ-calendario.ics');
+}
+
 function fmt(n){let c=$('currency').value;return new Intl.NumberFormat('es-AR',{style:'currency',currency:c,maximumFractionDigits:0}).format(n||0)}
 function displayRate(r,method){let c=$('currency').value,fx=Number($('fx').value)||0;return c==='USD'||method==='percent'?r:(fx?r*fx:r)}
 function storeRate(v,method){let c=$('currency').value,fx=Number($('fx').value)||0;return c==='ARS'&&method!=='percent'&&fx?v/fx:v}
@@ -108,12 +172,15 @@ function buildRows(){let selected=[...document.querySelectorAll('#choices input:
 function renderRows(){$('rows').innerHTML='';items.forEach((it,i)=>{let d=document.createElement('div');d.className='rowservice';let methods=[['sqm','Por m²'],['unit','Por unidad'],['percent','% del costo de obra'],['fixed','Importe fijo']];d.innerHTML=`<label class="field"><span>Servicio</span><input value="${it.name}" readonly></label><label class="field"><span>Modalidad</span><select data-k="method" data-i="${i}">${methods.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('')}</select></label><label class="field"><span>${it.method==='percent'?'Costo de obra':it.method==='sqm'?'Superficie m²':it.method==='unit'?'Cantidad':'—'}</span><input type="number" min="0" step=".01" value="${it.qty}" data-k="qty" data-i="${i}"></label><label class="field"><span>Tarifa (${ $('currency').value})</span><input type="number" min="0" step=".01" value="${displayRate(it.rate,it.method)}" data-k="rate" data-i="${i}"></label><label class="field"><span>Complejidad</span><select data-k="factor" data-i="${i}"><option value=".85">Simple ×0,85</option><option value="1">Normal ×1,00</option><option value="1.2">Compleja ×1,20</option><option value="1.4">Muy compleja ×1,40</option></select></label><button class="remove" onclick="removeItem(${i})">Quitar</button>`;$('rows').appendChild(d);d.querySelector('[data-k=method]').value=it.method;d.querySelector('[data-k=factor]').value=it.factor;d.querySelectorAll('input,select').forEach(el=>el.addEventListener('change',()=>{let k=el.dataset.k;items[i][k]=k==='method'?el.value:(k==='rate'?storeRate(Number(el.value),items[i].method):Number(el.value));if(k==='method')renderRows()}))})}
 function removeItem(i){items.splice(i,1);renderRows()}
 function line(it){let q=Number(it.qty)||0,r=Number(it.rate)||0,f=Number(it.factor)||1;let fx=Number($('fx').value)||0;if(it.method==='percent')return q*r/100*f;let shownRate=$('currency').value==='ARS'&&fx?r*fx:r;if(it.method==='fixed')return shownRate*f;return q*shownRate*f}
-function calculate(){let total=0;$('tbody').innerHTML='';items.forEach(it=>{let v=line(it);total+=v;let qty=it.method==='sqm'?`${it.qty} m²`:it.method==='percent'?`${fmt(it.qty)} de obra`:it.method==='unit'?`${it.qty} ${rates[it.name]?.unit||'unidades'}`:'Importe fijo';let tr=document.createElement('tr');tr.innerHTML=`<td>${it.name}<div class="muted">Complejidad ×${Number(it.factor).toFixed(2)}</div></td><td>${qty}</td><td>${fmt(displayRate(it.rate,it.method))}${it.method==='percent'?' %':''}</td><td>${fmt(v)}</td>`;$('tbody').appendChild(tr)});let disc=Number($('discount')?.value)||0,extra=Number($('extra')?.value)||0;total=total*(1-disc/100)*(1+extra/100);$('total').textContent=fmt(total);let fx=Number($('fx').value)||0;$('equiv').textContent=$('currency').value==='USD'?(fx?new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(total*fx):'Ingresá tipo de cambio para ver ARS'): (fx?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(total/fx):'Ingresá tipo de cambio para ver USD');$('meta').innerHTML=`<div><div class="eyebrow">Proyecto</div>${$('project').value||'Sin especificar'}</div><div><div class="eyebrow">Cliente</div>${$('client').value||'No informado'}</div><div><div class="eyebrow">Ubicación / superficie</div>${$('location').value||'—'} · ${$('area').value||'—'} m²</div>`}
+function calculate(){let total=0;$('tbody').innerHTML='';items.forEach(it=>{let v=line(it);total+=v;let qty=it.method==='sqm'?`${it.qty} m²`:it.method==='percent'?`${fmt(it.qty)} de obra`:it.method==='unit'?`${it.qty} ${rates[it.name]?.unit||'unidades'}`:'Importe fijo';let tr=document.createElement('tr');tr.innerHTML=`<td>${it.name}<div class="muted">Complejidad ×${Number(it.factor).toFixed(2)}</div></td><td>${qty}</td><td>${fmt(displayRate(it.rate,it.method))}${it.method==='percent'?' %':''}</td><td>${fmt(v)}</td>`;$('tbody').appendChild(tr)});let disc=Number($('discount')?.value)||0,extra=Number($('extra')?.value)||0;total=total*(1-disc/100)*(1+extra/100);$('total').textContent=fmt(total);let fx=Number($('fx').value)||0;$('equiv').textContent=$('currency').value==='USD'?(fx?new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(total*fx):'Ingresá tipo de cambio para ver ARS'): (fx?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(total/fx):'Ingresá tipo de cambio para ver USD');$('meta').innerHTML=`<div><div class="eyebrow">Proyecto</div>${safeText($('project').value||'Sin especificar')}</div><div><div class="eyebrow">Cliente</div>${safeText($('client').value||'No informado')}</div><div><div class="eyebrow">Ubicación / superficie</div>${safeText($('location').value||'—')} · ${$('area').value||'—'} m²</div>`;
+ const sd=scheduleData();$('scheduleSummary').innerHTML=`<div class="eyebrow">Planificación del proyecto</div><div style="font-size:12px;margin-top:6px">Fecha: ${sd.projectDate||'—'} · Inicio: ${sd.startDate||'—'} · Entrega: ${sd.endDate||'—'}</div>${sd.milestones.length?'<ul style="font-size:12px;margin:8px 0 0;padding-left:18px">'+sd.milestones.map(m=>`<li>${safeText(m.title||'Etapa sin nombre')}: ${m.start||'—'} → ${m.end||m.start||'—'}${m.owner?' · '+safeText(m.owner):''}</li>`).join('')+'</ul>':'<div class="muted" style="font-size:11px;margin-top:5px">Sin etapas cargadas.</div>'}`}
 function renderTariffs(){$('tariffGrid').innerHTML='';Object.entries(rates).forEach(([name,d])=>{let div=document.createElement('div');div.className='tariff';div.innerHTML=`<strong>${name}</strong><small>${d.desc}</small><label class="field" style="margin-top:8px"><span>Tarifa base USD ${d.method==='percent'?'(%)':d.unit==='m²'?'/ m²':`/ ${d.unit}`}</span><input type="number" min="0" step=".01" value="${d.rate}" data-rate="${name}"></label>`;$('tariffGrid').appendChild(div);div.querySelector('input').addEventListener('change',e=>{rates[name].rate=Number(e.target.value);let item=items.find(x=>x.name===name);if(item)item.rate=rates[name].rate})})}
 function saveRates(){document.querySelectorAll('[data-rate]').forEach(el=>rates[el.dataset.rate].rate=Number(el.value)||0);localStorage.setItem('rvarq_rates_v3',JSON.stringify(rates));$('saveMsg').textContent='Tarifario guardado en este navegador.';renderTariffs()}
 function resetRates(){rates=JSON.parse(JSON.stringify(defaults));localStorage.removeItem('rvarq_rates_v3');renderTariffs();$('saveMsg').textContent='Se restablecieron las referencias iniciales.'}
 function refreshCurrency(){renderRows();if(!$('page4').classList.contains('hidden'))calculate()}
-function saveQuote(){calculate();let q={date:new Date().toISOString(),project:$('project').value,client:$('client').value,total:$('total').textContent,items};let h=JSON.parse(localStorage.getItem('rvarq_quotes_v3')||'[]');h.unshift(q);localStorage.setItem('rvarq_quotes_v3',JSON.stringify(h.slice(0,50)));$('saveMsg').textContent='Cotización guardada en el historial local de este navegador.';alert('Cotización guardada en este navegador.')}
+function saveQuote(){calculate();let q={date:new Date().toISOString(),project:$('project').value,client:$('client').value,total:$('total').textContent,items,schedule:scheduleData()};let h=JSON.parse(localStorage.getItem('rvarq_quotes_v3')||'[]');h.unshift(q);localStorage.setItem('rvarq_quotes_v3',JSON.stringify(h.slice(0,50)));$('saveMsg').textContent='Cotización guardada en el historial local de este navegador.';alert('Cotización guardada en este navegador.')}
 let stored=localStorage.getItem('rvarq_rates_v3');if(stored){try{let saved=JSON.parse(stored);Object.keys(saved).forEach(k=>{if(rates[k])rates[k].rate=saved[k].rate})}catch(e){}}
 renderTariffs();
+$('projectDate').value=new Date().toISOString().slice(0,10);
+addMilestone({title:'Anteproyecto'});addMilestone({title:'Proyecto / documentación'});addMilestone({title:'Entrega final'});
 </script></body></html>
